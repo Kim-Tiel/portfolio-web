@@ -8,8 +8,22 @@ const ALPHA_DECAY = 0.985
 // How many nearby notes light up a connection when a node is selected.
 const NEAR_LINKS = 3
 // Bias the cluster to the right so it clears the note form overlaid bottom-left.
+// On a phone the form spans the full width instead, so the graph takes the
+// space above it and is centred there.
 const CENTER_X = VIEW_W * 0.66
-const LAYOUT_OPTS = { centerX: CENTER_X }
+const CENTER_X_COMPACT = VIEW_W / 2
+const COMPACT_BELOW = 640
+// Notes are linked in a chain; this is how far apart neighbours settle. The
+// graph is drawn tiny on a phone, so the same distance looks cramped there.
+const LINK_DISTANCE = 130
+const LINK_DISTANCE_COMPACT = 340
+const isCompactViewport = () => typeof window !== 'undefined' && window.innerWidth < COMPACT_BELOW
+// The graph is drawn in a fixed 900x520 space and shrunk to fit its box, so
+// on a phone everything — nodes and their initials included — is drawn at
+// well under half size. Nodes are grown back up by the inverse of that
+// shrink, up to a cap so they don't crowd each other.
+const MIN_NODE_PX = 0.9
+const MAX_NODE_SCALE = 2.2
 
 function initials(name) {
   const words = (name || '').trim().split(/\s+/).filter(Boolean)
@@ -63,17 +77,45 @@ export function MemoryGraph({ entries }) {
     [ordered],
   )
 
+  const [compact, setCompact] = useState(isCompactViewport)
+  const [formHeight, setFormHeight] = useState(0)
+  const centerX = compact ? CENTER_X_COMPACT : CENTER_X
+  const linkDistance = compact ? LINK_DISTANCE_COMPACT : LINK_DISTANCE
+
   const [nodes, setNodes] = useState(() =>
     seedPositions(
       ordered.map((e) => ({ id: e.id })),
       VIEW_W,
       VIEW_H,
-      LAYOUT_OPTS,
+      { centerX },
     ),
   )
   const [selectedId, setSelectedId] = useState(null)
   const [view, setView] = useState({ x: 0, y: 0, k: 1 })
   const dragRef = useRef(null)
+  const boxRef = useRef(null)
+  const [nodeScale, setNodeScale] = useState(1)
+
+  useEffect(() => {
+    // Observe the section's graph area (the parent), not our own box: on a
+    // phone our box is resized to sit above the form, and observing it would
+    // feed that change straight back in.
+    const area = boxRef.current?.parentElement
+    if (!area || typeof ResizeObserver === 'undefined') return undefined
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      if (!width || !height) return
+      const small = width < COMPACT_BELOW
+      const form = area.querySelector('form')
+      const overlap = small && form ? form.offsetHeight + 8 : 0
+      const shrink = Math.min(width / VIEW_W, (height - overlap) / VIEW_H)
+      setCompact(small)
+      setFormHeight(overlap)
+      setNodeScale(Math.min(MAX_NODE_SCALE, Math.max(1, MIN_NODE_PX / shrink)))
+    })
+    observer.observe(area)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (reduced) return undefined
@@ -82,7 +124,7 @@ export function MemoryGraph({ entries }) {
       ordered.map((e) => ({ id: e.id })),
       VIEW_W,
       VIEW_H,
-      LAYOUT_OPTS,
+      { centerX },
     )
     let alpha = 1
     let raf
@@ -92,8 +134,8 @@ export function MemoryGraph({ entries }) {
         height: VIEW_H,
         alpha,
         charge: -2600,
-        linkDistance: 130,
-        centerX: CENTER_X,
+        linkDistance,
+        centerX,
       })
       alpha *= ALPHA_DECAY
       setNodes(live.map((n) => ({ ...n })))
@@ -101,7 +143,7 @@ export function MemoryGraph({ entries }) {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [ordered, edges, reduced])
+  }, [ordered, edges, reduced, centerX, linkDistance])
 
   if (reduced) {
     return (
@@ -134,7 +176,7 @@ export function MemoryGraph({ entries }) {
   }
 
   return (
-    <div className="absolute inset-0">
+    <div ref={boxRef} className="absolute inset-0" style={{ bottom: formHeight }}>
       <svg
         role="img"
         aria-label="Visitor note graph. Interactive; the same notes are listed for screen readers below."
@@ -214,7 +256,7 @@ export function MemoryGraph({ entries }) {
                 }}
               >
                 <circle
-                  r={active ? 26 : 22}
+                  r={(active ? 26 : 22) * nodeScale}
                   fill="var(--bg)"
                   stroke="var(--accent)"
                   strokeWidth={active ? 2 : 1.25}
@@ -224,7 +266,8 @@ export function MemoryGraph({ entries }) {
                 <text
                   textAnchor="middle"
                   dy="0.35em"
-                  className="font-mono text-[11px] uppercase"
+                  className="font-mono uppercase"
+                  fontSize={13 * nodeScale}
                   fill={active ? 'var(--accent)' : 'var(--text-muted)'}
                 >
                   {initials(entry.display_name)}

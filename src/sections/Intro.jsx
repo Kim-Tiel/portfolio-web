@@ -91,7 +91,7 @@ export function Intro({ profile }) {
           className="mt-6 text-5xl font-bold sm:text-7xl"
         >
           <span className="text-[var(--text)]">{profile.first_name} </span>
-          <span className="bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] bg-clip-text text-transparent">
+          <span className="text-[var(--accent-from)]">
             {profile.last_name}
           </span>
         </motion.h1>
@@ -139,7 +139,7 @@ export function Intro({ profile }) {
             <a
               href={profile.resume_url}
               download
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-6 py-3 text-sm font-medium text-white"
+              className="btn-glow inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-6 py-3 text-sm font-semibold text-white"
             >
               Resume
               <Download size={16} />
@@ -169,7 +169,7 @@ export function Intro({ profile }) {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)]"
+              className="glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
             >
               <GithubIcon />
             </a>
@@ -180,7 +180,7 @@ export function Intro({ profile }) {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)]"
+              className="glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
             >
               <LinkedinIcon />
             </a>
@@ -189,7 +189,7 @@ export function Intro({ profile }) {
             <a
               href={`mailto:${profile.email}`}
               aria-label="Email"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)]"
+              className="glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
             >
               <Mail size={18} />
             </a>

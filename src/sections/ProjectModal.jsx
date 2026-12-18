@@ -77,7 +77,7 @@ export function ProjectModal({ project, onClose }) {
           duration: 0.25,
           ease: 'easeOut',
         }}
-        className="relative m-auto max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 text-left shadow-2xl sm:p-8"
+        className="relative m-auto max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[var(--glass-edge)] bg-[var(--bg)] p-6 text-left shadow-2xl shadow-[#2f6bff]/20 sm:p-8"
       >
         <button
           type="button"
@@ -110,7 +110,7 @@ export function ProjectModal({ project, onClose }) {
                 href={project.site_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-5 py-2.5 text-sm font-medium text-white"
+                className="btn-glow inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-5 py-2.5 text-sm font-semibold text-white"
               >
                 <ExternalLink aria-hidden size={16} />
                 Visit Site

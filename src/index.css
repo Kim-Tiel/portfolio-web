@@ -1,59 +1,137 @@
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/spline-sans-mono";
 @import "tailwindcss";
 
+/* Type: Schibsted Grotesk for everything you read, Spline Sans Mono for the
+   code-flavoured parts (git log, the API demo). Both are self-hosted variable
+   fonts, so there is no third-party request and no layout jump on load. */
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 :root {
-  /* Light theme (default) — JS sets data-theme explicitly on mount based on
-     saved preference or prefers-color-scheme, but these are the values
-     shown for the brief moment before that runs. */
-  /* A faint violet tint instead of flat white — still reads as a light
-     background but isn't stark #fff. */
-  --bg: #f9f8fc;
-  /* A slightly deeper shade of the base --bg — used to give alternating
-     sections (Skills, etc.) their own identity without breaking the theme
-     or introducing a whole new palette. */
-  --bg-alt: #f1eef8;
-  --text: #18181b;
-  --text-muted: #6b7280;
-  --border: #e5e7eb;
-  --accent: #7c3aed;
-  /* Gradient used on primary CTAs (buttons only) — stays the same across
-     both themes since it's a fixed brand accent, not a theme-derived color. */
-  --accent-from: #6366f1;
-  --accent-to: #a855f7;
-  /* Frosted-glass surfaces (badges, pills, cards floating over the ambient
-     glow). A light, low-opacity white wash reads as "glass" in both themes
-     — a themed --bg tint at low opacity just looks like a faint box, since
-     it's too close to the page color behind it to register as its own
-     surface. The white wash plus a brighter border and blur is what sells
-     the effect regardless of theme. */
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.8);
+  /* Blue & white glass — the same tokens as the portfolio-backend admin
+     (Glassy Dashboard V22), so the site and its CMS read as one product. JS
+     sets data-theme on mount from the saved choice or prefers-color-scheme;
+     these are the values shown for the moment before that runs. */
+  --bg: #eaf2ff;
+  --bg-alt: #dfeaff;
+  /* Translucent band for alternating sections, so the page wash shows through
+     instead of being cut by a flat colour. */
+  --band: rgba(255, 255, 255, 0.4);
+  --text: #0b1b3a;
+  --text-muted: #51608a;
+  --border: rgba(47, 107, 255, 0.14);
+  /* --accent is for text and thin strokes: the darker blue keeps contrast on
+     the pale page. The from/to pair is for fills, and is deliberately close
+     together so gradients read as one blue rather than a rainbow. */
+  --accent: #1d4fd8;
+  --accent-from: #2f6bff;
+  --accent-to: #4a8dff;
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-fill: linear-gradient(150deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.4));
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 1px 0 0 rgba(255, 255, 255, 0.55) inset,
+    0 -1px 0 rgba(47, 107, 255, 0.07) inset, 0 14px 40px -16px rgba(30, 80, 200, 0.32),
+    0 2px 6px rgba(15, 40, 100, 0.05);
+  --glass-sheen: rgba(47, 107, 255, 0.55);
+  --wash-1: rgba(90, 169, 255, 0.34);
+  --wash-2: rgba(47, 107, 255, 0.18);
+  --wash-3: rgba(120, 205, 255, 0.3);
 }
 
 :root[data-theme="dark"] {
-  /* A faint violet-black instead of flat near-black — same reasoning as
-     the light theme's tint, so dark mode isn't a totally flat void. */
-  --bg: #0c0a13;
-  --bg-alt: #100d1c;
-  --text: #f4f4f5;
-  --text-muted: #a1a1aa;
-  --border: #27272a;
-  --accent: #a78bfa;
-  --glass-bg: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 255, 255, 0.18);
+  --bg: #080f20;
+  --bg-alt: #0c1730;
+  --band: rgba(14, 28, 64, 0.35);
+  --text: #e9efff;
+  --text-muted: #a6b3d3;
+  --border: rgba(120, 160, 255, 0.16);
+  --accent: #8db1ff;
+  --glass-bg: rgba(18, 32, 70, 0.55);
+  --glass-border: rgba(150, 190, 255, 0.2);
+  --glass-fill: linear-gradient(150deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
+  --glass-edge: rgba(150, 190, 255, 0.18);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 20px 44px -20px rgba(0, 0, 0, 0.6);
+  --glass-sheen: rgba(125, 184, 255, 0.45);
+  --wash-1: rgba(47, 107, 255, 0.28);
+  --wash-2: rgba(90, 169, 255, 0.14);
+  --wash-3: rgba(47, 107, 255, 0.2);
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+  font-family: var(--font-sans);
+  letter-spacing: -0.003em;
+  -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* A fixed wash behind everything: it gives the glass something to blur, which
+   is what makes the cards read as glass rather than as pale boxes. Static on
+   purpose — nothing drifts. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 12% 8%, var(--wash-1), transparent 70%),
+    radial-gradient(50% 45% at 92% 18%, var(--wash-2), transparent 70%),
+    radial-gradient(60% 55% at 70% 100%, var(--wash-3), transparent 70%);
+}
+
+/* A fine film grain over the whole page. Flat gradients and blurred glass are
+   what make a page feel rendered; a little noise makes it feel printed. Static,
+   very low opacity, and it never intercepts the pointer. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] body::after {
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+}
+
+/* The sticky nav is ~100px tall, so anchored sections need room above them
+   or their title lands underneath it. */
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+::selection {
+  background: rgba(47, 107, 255, 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* Themed scrollbar — our accent gradient instead of the browser default,
    on both engines. Firefox reads `scrollbar-color`; Chrome/Safari/Edge
    need the `::-webkit-scrollbar*` pseudo-elements instead. */
 * {
-  scrollbar-color: var(--accent) var(--bg-alt);
+  scrollbar-color: var(--accent-from) var(--bg-alt);
 }
 
 ::-webkit-scrollbar {
@@ -75,6 +153,58 @@ body {
   background-image: linear-gradient(180deg, var(--accent-to), var(--accent-from));
 }
 
+@layer components {
+  /* The one surface every card shares, copied from the backend: a pale-to-clear
+     fill, a blur of the wash behind it, a bright top edge, a soft blue shadow,
+     and a thin blue sheen along the top (the backend's one signature detail). */
+  .glass {
+    position: relative;
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 18px;
+    right: 18px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--glass-sheen), transparent);
+    opacity: 0.55;
+  }
+
+  .glass-pill {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-edge);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+
+  .btn-glow {
+    box-shadow: 0 6px 18px -6px rgba(47, 107, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-glow:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 34px -10px rgba(47, 107, 255, 0.6);
+  }
+}
+
+/* Without backdrop-filter support the glass would be see-through; fall back to
+   a solid wash so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-pill {
+    background: var(--glass-bg);
+  }
+}
+
 /* Blinking caret for the Intro section's typewriter effect. */
 @keyframes blink {
   50% {
@@ -89,5 +219,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .typewriter-cursor {
     animation: none;
+  }
+
+  .btn-glow:hover {
+    transform: none;
   }
 }

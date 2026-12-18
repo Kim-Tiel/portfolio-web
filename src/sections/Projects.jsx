@@ -31,43 +31,31 @@ const HEADER_VARIANTS = {
     },
   },
 }
-// Cards fade/lift in one after another (not all at once) — both the
-// first time the grid scrolls into view and every time the filter
-// changes (the grid remounts via `key`, replaying this from scratch) —
-// same treatment as the Skills category tabs.
+// Cards fade/lift in one after another (not all at once) — as each one
+// scrolls into view, and again every time the filter changes (the grid
+// remounts via `key`, replaying this from scratch).
 //
-// This grid gets its OWN `whileInView` trigger below (rather than
-// inheriting "show" from SECTION_VARIANTS above) on purpose: `projects`
-// loads asynchronously, so on a hard refresh the cards can still be an
-// empty array — and therefore not exist in the DOM yet — at the exact
-// moment the section first scrolls into view. Framer Motion only
-// pushes an inherited variant to the children present *at that moment*;
-// cards that mount later, once the real data arrives, never got that
-// push and stayed permanently stuck at `hidden`. Giving the grid its
-// own observer means it checks visibility whenever it actually mounts
-// with real cards, not whenever some ancestor happened to.
-const GRID_VARIANTS = {
-  hidden: {},
-  show: {
-    transition: {
-      delayChildren: 0.15,
-      staggerChildren: 0.08,
-    },
-  },
-}
+// Each card reveals ITSELF when it scrolls into view, instead of the grid
+// pushing "show" down to its children. Cards come and go after the grid has
+// mounted — `projects` loads asynchronously, and "View More" adds a row
+// later — and Framer Motion only pushes a parent's variant to the children
+// present at that moment. Anything that mounted afterwards stayed stuck at
+// `hidden`, which left a blank gap under the grid. A per-card observer has
+// no such window. The delay staggers the cards within a row.
 const CARD_VARIANTS = {
   hidden: {
     opacity: 0,
     y: 12,
   },
-  show: {
+  show: (column) => ({
     opacity: 1,
     y: 0,
     transition: {
       duration: 0.35,
       ease: 'easeOut',
+      delay: column * 0.08,
     },
-  },
+  }),
 }
 const STATUS_LABELS = {
   live: 'Live',
@@ -137,7 +125,7 @@ export function Projects({ projects }) {
 
           <h2 className="mt-2 text-4xl font-bold text-[var(--text)] sm:text-5xl">
             My{' '}
-            <span className="bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] bg-clip-text text-transparent italic">
+            <span className="text-[var(--accent)]">
               projects
             </span>
           </h2>
@@ -153,7 +141,7 @@ export function Projects({ projects }) {
                   type="button"
                   onClick={() => selectFilter(filter)}
                   aria-pressed={activeFilter === filter}
-                  className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${activeFilter === filter ? 'border-transparent bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] text-white' : 'border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'}`}
+                  className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${activeFilter === filter ? 'border-transparent bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] text-white' : 'glass-pill text-[var(--text-muted)] hover:text-[var(--text)]'}`}
                 >
                   {filter}
                 </button>
@@ -163,23 +151,21 @@ export function Projects({ projects }) {
         </motion.div>
 
         <motion.div
-          // Remounts (and re-plays the staggered entrance below) each time
-          // the filter changes, since `key` changes with `activeFilter`.
-          // Own independent whileInView trigger — see the comment on
-          // GRID_VARIANTS above for why this can't just inherit "show"
-          // from the section around it.
+          // Remounts (and re-plays each card's entrance) whenever the filter
+          // changes, since `key` changes with `activeFilter`.
           key={activeFilter}
-          variants={GRID_VARIANTS}
-          initial="hidden"
-          whileInView="show"
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
           className="mt-10 grid grid-cols-1 gap-6 text-left sm:grid-cols-2 lg:grid-cols-3"
         >
           {visibleProjects.map((project, index) => (
-            <motion.div key={project.id} variants={CARD_VARIANTS} className="group relative">
+            <motion.div
+              key={project.id}
+              variants={CARD_VARIANTS}
+              custom={index % 3}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.15 }}
+              className="group relative"
+            >
               {/* Sits behind the card, offset down-right — revealed on
                   hover, matching the same offset-outline treatment used
                   on the About section's photo card. */}
@@ -188,7 +174,7 @@ export function Projects({ projects }) {
                 className="pointer-events-none absolute -right-2 -bottom-2 h-full w-full rounded-2xl border border-[var(--accent)]/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
 
-              <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-alt)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[var(--accent)]">
+              <div className="glass relative flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                 {/* Preview image, with a placeholder for projects that don't
                   have one yet — the tech stack only reveals over it on
                   hover, matching the reference's reveal-on-hover treatment
@@ -233,7 +219,7 @@ export function Projects({ projects }) {
                 <div className="relative flex flex-1 flex-col p-6">
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute top-2 right-4 font-mono text-7xl font-bold text-[var(--border)] select-none"
+                    className="pointer-events-none absolute top-2 right-4 font-mono text-7xl font-bold text-[var(--border)] opacity-40 select-none"
                   >
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -307,7 +293,7 @@ export function Projects({ projects }) {
           <button
             type="button"
             onClick={() => setVisibleCount((count) => Math.min(count + LOAD_MORE_COUNT, filteredProjects.length))}
-            className="mx-auto mt-10 flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-2.5 text-sm text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)]"
+            className="glass-pill mx-auto mt-10 flex items-center gap-2 rounded-full px-6 py-2.5 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
           >
             View More
             <span className="font-mono text-xs text-[var(--text-muted)]">

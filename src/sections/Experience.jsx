@@ -126,7 +126,7 @@ export function Experience({ experiences, profile }) {
     <section
       id="experience"
       onMouseMove={handleMouseMove}
-      className="relative overflow-hidden bg-[var(--bg-alt)] px-4 py-24"
+      className="relative overflow-hidden bg-[var(--band)] px-4 py-24"
     >
       <div
         ref={spotlightRef}
@@ -153,7 +153,7 @@ export function Experience({ experiences, profile }) {
 
         <h2 className="mt-2 text-4xl font-bold text-[var(--text)] sm:text-5xl">
           Career commit{' '}
-          <span className="bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] bg-clip-text text-transparent italic">
+          <span className="text-[var(--accent)]">
             history
           </span>
         </h2>
@@ -162,7 +162,7 @@ export function Experience({ experiences, profile }) {
         {sorted.length === 0 && <p className="mt-10 text-[var(--text-muted)]">No experience listed yet.</p>}
 
         {sorted.length > 0 && (
-          <div className="mt-10 grid gap-0 overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] text-left shadow-lg shadow-black/10 [backdrop-filter:blur(24px)_saturate(180%)] lg:grid-cols-2">
+          <div className="glass relative mt-10 grid gap-0 overflow-hidden rounded-3xl text-left lg:grid-cols-2">
             {/* Commit list */}
             <motion.ol
               variants={LIST_VARIANTS}
