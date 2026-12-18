@@ -84,7 +84,7 @@ export function Skills({ skills }) {
     <section
       id="skills"
       onMouseMove={handleMouseMove}
-      className="relative overflow-hidden bg-[var(--bg-alt)] px-4 py-24"
+      className="relative overflow-hidden bg-[var(--band)] px-4 py-24"
     >
       <div
         ref={spotlightRef}
@@ -119,14 +119,14 @@ export function Skills({ skills }) {
         </div>
 
         <h2 className="mt-2 text-4xl font-bold sm:text-5xl">
-          <span className="bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] bg-clip-text text-transparent italic">
+          <span className="text-[var(--accent)]">
             Skills
           </span>
         </h2>
         <p className="mt-2 text-[var(--text-muted)]">Technologies and tools I work with</p>
 
         {presentCategories.length > 1 && (
-          <div className="mt-8 inline-flex flex-wrap justify-center gap-1 rounded-full border border-[var(--border)] p-1">
+          <div className="glass-pill mt-8 inline-flex flex-wrap justify-center gap-1 rounded-full p-1">
             {presentCategories.map((category) => (
               <button
                 key={category}
@@ -154,7 +154,7 @@ export function Skills({ skills }) {
             <motion.div
               key={skill.id}
               variants={CARD_VARIANTS}
-              className="group relative flex items-center gap-5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6 transition-all duration-300 ease-out hover:scale-[1.03] hover:border-[var(--accent)]"
+              className="glass group relative flex items-center gap-5 rounded-2xl p-6 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               {/* Inset a couple steps from the true corner so the brackets
                   read as inside the card, not sitting on its edge. */}
@@ -169,7 +169,7 @@ export function Skills({ skills }) {
 
               <div
                 aria-hidden
-                className="flex h-16 w-16 flex-none items-center justify-center rounded-lg bg-[var(--border)] p-3 text-xs font-bold text-[var(--text)] transition-transform duration-300 ease-out hover:-rotate-6 hover:scale-110 motion-reduce:transition-none motion-reduce:hover:rotate-0 motion-reduce:hover:scale-100"
+                className="flex h-16 w-16 flex-none items-center justify-center rounded-xl bg-white/85 p-3 shadow-sm shadow-[#2f6bff]/10 text-xs font-bold text-[var(--text)] transition-transform duration-300 ease-out hover:-rotate-6 hover:scale-110 motion-reduce:transition-none motion-reduce:hover:rotate-0 motion-reduce:hover:scale-100"
               >
                 {skill.icon_url ? (
                   <img src={skill.icon_url} alt="" loading="lazy" className="h-full w-full object-contain" />

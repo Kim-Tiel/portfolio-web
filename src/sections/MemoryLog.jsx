@@ -20,7 +20,7 @@ const schema = z.object({
 })
 
 const fieldClasses =
-  'mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]'
+  'mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)]/60 px-4 py-2.5 text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]'
 
 function errorMessage(error) {
   if (!error) return null
@@ -84,7 +84,7 @@ export function MemoryLog({ email }) {
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
             <h2 className="mt-1 text-3xl font-bold text-[var(--text)] sm:text-4xl">
               Leave a{' '}
-              <span className="bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] bg-clip-text text-transparent italic">
+              <span className="text-[var(--accent)]">
                 trace
               </span>
               .
@@ -105,7 +105,7 @@ export function MemoryLog({ email }) {
 
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="absolute bottom-0 left-0 z-20 w-full max-w-md space-y-2 rounded-xl bg-[var(--bg)]/70 p-4 [backdrop-filter:blur(8px)]"
+            className="glass absolute bottom-0 left-0 z-20 w-full max-w-md space-y-2 rounded-2xl p-4"
           >
             <input
               type="text"

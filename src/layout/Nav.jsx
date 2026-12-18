@@ -119,7 +119,7 @@ export function Nav() {
           properties CSS can actually animate smoothly. Toggling max-width
           itself (e.g. w-full <-> max-w-7xl) can't interpolate and jumps. */}
       <div
-        className={`mx-auto flex w-full max-w-[1600px] items-center justify-between transition-all duration-500 ease-in-out ${scrolled ? 'rounded-xl border border-[var(--glass-border)] bg-[var(--glass-bg)] px-6 py-6 shadow-lg shadow-black/10 [backdrop-filter:blur(24px)_saturate(180%)]' : 'rounded-none border border-transparent bg-transparent px-4 py-6 sm:px-6'}`}
+        className={`mx-auto flex w-full max-w-[1600px] items-center justify-between transition-all duration-500 ease-in-out ${scrolled ? 'glass relative rounded-2xl px-6 py-5' : 'relative rounded-none border border-transparent bg-transparent px-4 py-5 sm:px-6'}`}
       >
         <button
           type="button"
@@ -159,7 +159,7 @@ export function Nav() {
           <button
             type="button"
             onClick={() => scrollToSection('contact')}
-            className="rounded-full bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-4 py-2 text-sm font-medium text-white"
+            className="btn-glow rounded-full bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-4 py-2 text-sm font-semibold text-white"
           >
             Get In Touch
           </button>
@@ -182,7 +182,7 @@ export function Nav() {
       {mobileOpen && (
         <nav
           aria-label="Mobile"
-          className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-bg)] px-6 py-3 shadow-lg shadow-black/10 [backdrop-filter:blur(24px)_saturate(180%)] md:hidden"
+          className="glass relative mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-2xl px-6 py-3 md:hidden"
         >
           {NAV_LINKS.map((link) => (
             <button
@@ -208,7 +208,7 @@ export function Nav() {
           <button
             type="button"
             onClick={() => scrollToSection('contact')}
-            className="mt-2 rounded-full bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-4 py-2 text-center text-sm font-medium text-white"
+            className="btn-glow mt-2 rounded-full bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-4 py-2 text-center text-sm font-semibold text-white"
           >
             Get In Touch
           </button>

@@ -147,7 +147,7 @@ export function LiveDemo({ profile, skills, projects }) {
     <section
       id="live-demo"
       onMouseMove={handleMouseMove}
-      className="relative overflow-hidden bg-[var(--bg-alt)] px-4 py-24"
+      className="relative overflow-hidden bg-[var(--band)] px-4 py-24"
     >
       <div
         ref={spotlightRef}
@@ -184,7 +184,7 @@ export function LiveDemo({ profile, skills, projects }) {
         <div className="mt-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
           <h2 className="text-4xl font-bold text-[var(--text)] sm:text-5xl">
             Try the{' '}
-            <span className="bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] bg-clip-text text-transparent italic">
+            <span className="text-[var(--accent)]">
               backend
             </span>
             .
@@ -194,7 +194,7 @@ export function LiveDemo({ profile, skills, projects }) {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)] text-left lg:grid-cols-[minmax(0,260px)_1fr]">
+        <div className="glass relative mt-10 grid grid-cols-1 overflow-hidden rounded-3xl text-left lg:grid-cols-[minmax(0,260px)_1fr]">
           {/* Sample queries */}
           <div className="border-b border-[var(--border)] p-4 lg:border-r lg:border-b-0">
             <p className="px-2 text-xs tracking-widest text-[var(--text-muted)] uppercase">Sample Queries</p>
@@ -248,13 +248,13 @@ export function LiveDemo({ profile, skills, projects }) {
                 type="button"
                 onClick={() => send(selected)}
                 disabled={sending}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-4 py-2 font-mono text-sm font-medium text-white transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100"
+                className="btn-glow inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-4 py-2 font-mono text-sm font-medium text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100"
               >
                 {sending ? 'sending…' : 'send'} <ArrowRight aria-hidden size={14} />
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 border-b border-[var(--border)] bg-[var(--bg-alt)] px-4 py-2 font-mono text-xs text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center gap-3 border-b border-[var(--border)] bg-[var(--band)] px-4 py-2 font-mono text-xs text-[var(--text-muted)]">
               {sending ? (
                 <span>sending…</span>
               ) : (

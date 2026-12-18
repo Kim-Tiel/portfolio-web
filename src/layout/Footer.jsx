@@ -90,7 +90,7 @@ export function Footer({ profile, projects, skills }) {
   const techStack = uniqueSkillNames(skills)
   return (
     <>
-      <footer className="border-t border-[var(--border)] bg-[var(--bg-alt)] px-4 py-16">
+      <footer className="border-t border-[var(--border)] bg-[var(--band)] px-4 py-16">
         <motion.div
           initial={{
             opacity: 0,

@@ -115,14 +115,14 @@ export function About({ profile, education }) {
         <motion.div variants={COLUMN_VARIANTS}>
           <h2 className="text-4xl font-bold text-[var(--text)] sm:text-5xl">
             About{' '}
-            <span className="bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] bg-clip-text text-transparent italic">
+            <span className="text-[var(--accent)]">
               Me
             </span>
           </h2>
 
           <p className="mt-2 text-xl font-semibold text-[var(--text)]">{profile.title}</p>
 
-          <div className="mt-8 grid grid-cols-1 divide-y divide-[var(--glass-border)] rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] shadow-lg shadow-black/10 [backdrop-filter:blur(24px)_saturate(180%)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="glass relative mt-8 grid grid-cols-1 divide-y divide-[var(--border)] rounded-2xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {profile.years_career_experience !== null && (
               <div className="p-5 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 <p className="text-xs tracking-widest text-[var(--text-muted)] uppercase">01 · Experience</p>

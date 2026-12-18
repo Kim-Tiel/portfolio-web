@@ -12,7 +12,7 @@ const contactSchema = z.object({
   message: z.string().min(1, 'Message is required'),
 })
 const inputClasses =
-  'mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]'
+  'mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)]/60 px-4 py-2.5 text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]'
 
 // The info cards reveal one after another rather than all at once.
 //
@@ -135,7 +135,7 @@ export function Contact({ availableFor, profile }) {
 
         <h2 className="mt-2 text-4xl font-bold text-[var(--text)] sm:text-5xl">
           Get In{' '}
-          <span className="bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] bg-clip-text text-transparent italic">
+          <span className="text-[var(--accent)]">
             Touch
           </span>
         </h2>
@@ -156,7 +156,7 @@ export function Contact({ availableFor, profile }) {
               <motion.div
                 key={card.label}
                 variants={CARD_ITEM_VARIANTS}
-                className="relative rounded-2xl border border-[var(--border)] bg-[var(--bg-alt)] p-6 transition-all duration-300 hover:border-[var(--accent)]/60 hover:shadow-[0_0_30px_-8px_var(--accent)]"
+                className="glass relative rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <span className="absolute top-4 right-4 font-mono text-xs text-[var(--text-muted)]">
                   {String(index + 1).padStart(2, '0')}
@@ -170,7 +170,7 @@ export function Contact({ availableFor, profile }) {
             ))}
           </motion.div>
 
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-alt)] p-6 sm:p-8">
+          <div className="glass relative rounded-3xl p-6 sm:p-8">
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
@@ -208,7 +208,7 @@ export function Contact({ availableFor, profile }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex w-full scale-100 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-6 py-3 text-sm font-medium text-white transition-all duration-150 ease-out active:scale-[0.98] disabled:opacity-60"
+                className="btn-glow inline-flex w-full scale-100 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] px-6 py-3 text-sm font-medium text-white transition-all duration-150 ease-out active:scale-[0.98] disabled:opacity-60"
               >
                 {isSubmitting ? 'Sending…' : 'Send Message'}
                 {isSubmitting ? <Loader2 aria-hidden size={16} className="animate-spin" /> : <Mail size={16} />}

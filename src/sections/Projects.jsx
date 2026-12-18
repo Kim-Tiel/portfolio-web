@@ -137,7 +137,7 @@ export function Projects({ projects }) {
 
           <h2 className="mt-2 text-4xl font-bold text-[var(--text)] sm:text-5xl">
             My{' '}
-            <span className="bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] bg-clip-text text-transparent italic">
+            <span className="text-[var(--accent)]">
               projects
             </span>
           </h2>
@@ -153,7 +153,7 @@ export function Projects({ projects }) {
                   type="button"
                   onClick={() => selectFilter(filter)}
                   aria-pressed={activeFilter === filter}
-                  className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${activeFilter === filter ? 'border-transparent bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] text-white' : 'border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'}`}
+                  className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${activeFilter === filter ? 'border-transparent bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)] text-white' : 'glass-pill text-[var(--text-muted)] hover:text-[var(--text)]'}`}
                 >
                   {filter}
                 </button>
@@ -188,7 +188,7 @@ export function Projects({ projects }) {
                 className="pointer-events-none absolute -right-2 -bottom-2 h-full w-full rounded-2xl border border-[var(--accent)]/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
 
-              <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-alt)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[var(--accent)]">
+              <div className="glass relative flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                 {/* Preview image, with a placeholder for projects that don't
                   have one yet — the tech stack only reveals over it on
                   hover, matching the reference's reveal-on-hover treatment
@@ -233,7 +233,7 @@ export function Projects({ projects }) {
                 <div className="relative flex flex-1 flex-col p-6">
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute top-2 right-4 font-mono text-7xl font-bold text-[var(--border)] select-none"
+                    className="pointer-events-none absolute top-2 right-4 font-mono text-7xl font-bold text-[var(--border)] opacity-40 select-none"
                   >
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -307,7 +307,7 @@ export function Projects({ projects }) {
           <button
             type="button"
             onClick={() => setVisibleCount((count) => Math.min(count + LOAD_MORE_COUNT, filteredProjects.length))}
-            className="mx-auto mt-10 flex items-center gap-2 rounded-full border border-[var(--border)] px-6 py-2.5 text-sm text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)]"
+            className="glass-pill mx-auto mt-10 flex items-center gap-2 rounded-full px-6 py-2.5 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
           >
             View More
             <span className="font-mono text-xs text-[var(--text-muted)]">
